@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Soul Union - Rules & Policies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #121212;
+            --accent: #7289da;
+            --text: #e0e0e0;
+            --text-secondary: #aaaaaa;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --success: #2ecc71;
+            --border: #333333;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary);
+            padding: 20px 0;
+            border-bottom: 2px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent), #9baef2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            background-color: rgba(114, 137, 218, 0.1);
+        }
+
+        nav a.active {
+            color: var(--accent);
+            background-color: rgba(114, 137, 218, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-secondary);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #5a6fc2;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        .rules-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: white;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .rule-card {
+            background-color: var(--secondary);
+            border-radius: 10px;
+            padding: 30px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .rule-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .rule-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .rule-card p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .rule-card ul {
+            padding-left: 20px;
+            color: var(--text-secondary);
+        }
+
+        .rule-card li {
+            margin-bottom: 8px;
+        }
+
+        /* Policies Section */
+        .policies-section {
+            padding: 80px 0;
+            background-color: var(--secondary);
+        }
+
+        .policy-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .policy-tab {
+            padding: 12px 25px;
+            background-color: var(--primary);
+            color: var(--text);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .policy-tab:hover {
+            background-color: #222;
+        }
+
+        .policy-tab.active {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .policy-content {
+            background-color: var(--primary);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .policy-content.active {
+            display: block;
+        }
+
+        .policy-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: white;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .policy-content h4 {
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+            color: var(--accent);
+        }
+
+        .policy-content p {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .policy-content ul, .policy-content ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .policy-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>The Soul Union</h1>
+                    <p>Community Rules & Policies</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html#rules" class="active">Rules</a></li>
+                    <li><a href="index.html#policies">Policies</a></li>
+                    <li><a href="index.html#tos">Terms of Service</a></li>
+                    <li><a href="index.html#privacy">Privacy Policy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Welcome to The Soul Union</h2>
+            <p>To keep our community safe, fair, and enjoyable for everyone, please read and follow these important rules and policies. Violations may result in disciplinary action.</p>
+            <a href="index.html#rules" class="cta-button">View Community Rules</a>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section class="rules-section" id="rules">
+        <div class="container">
+            <h2 class="section-title">Community Rules</h2>
+            <div class="rules-grid">
+                <!-- Rule 1 -->
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Be Respectful</h3>
+                    <p>Treat everyone with respect. No toxic behavior, hate speech, personal attacks, impersonation, false accusations, or any disrespectful conduct will be tolerated.</p>
+                </div>
+
+                <!-- Rule 2 -->
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3>Keep Channels Clean</h3>
+                    <p>No spamming, copying & pasting repeatedly, begging, advertising other servers, or posting NSFW/disturbing content. Discussions about cheats or any illegal activity are strictly prohibited.</p>
+                </div>
+
+                <!-- Rule 3 -->
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>No Promotion</h3>
+                    <p>Promotion of other servers, products, or services without permission is strictly prohibited.</p>
+                </div>
+
+                <!-- Rule 4 -->
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Use Appropriate Names & Profiles</h3>
+                    <p>Choose a clean, non-offensive username, avatar, and profile. Inappropriate or offensive content will be removed immediately.</p>
+                </div>
+
+                <!-- Rule 5 -->
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3>No Filter or Punishment Evasion</h3>
+                    <p>Do not try to bypass filters or punishments. Doing so will lead to further disciplinary action.</p>
+                </div>
+
+                <!-- Rule 6 -->
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Support Policy</h3>
+                    <p>There is no support for free ImGui versions. If you have purchased a product, you get 3 days of free support only. DMing staff directly will lead to timeouts or permanent bans.</p>
+                </div>
+
+                <!-- Rule 7 -->
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Stay Informed</h3>
+                    <p>Please read all channels carefully, including our Terms of Service, Refund Policy, and Privacy Policy, available on the website and server.</p>
+                </div>
+
+                <!-- Rule 8 -->
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-hand-paper"></i>
+                    </div>
+                    <h3>Agreement</h3>
+                    <p>By joining The Soul Union, you agree to follow these rules. Thank you for helping us build a respectful and trustworthy community!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policies Section -->
+    <section class="policies-section" id="policies">
+        <div class="container">
+            <h2 class="section-title">Policies</h2>
+            
+            <div class="policy-tabs">
+                <button class="policy-tab active" data-tab="refund">No Refund Policy</button>
+                <button class="policy-tab" data-tab="privacy">Privacy Policy</button>
+                <button class="policy-tab" data-tab="tos">Terms of Service</button>
+            </div>
+
+            <!-- Refund Policy -->
+            <div class="policy-content active" id="refund-content">
+                <h3>No Refund Policy</h3>
+                
+                <p>At The Soul Union, we strive to provide quality services and products. Due to the digital nature of our products and services, we maintain a strict no-refund policy.</p>
+                
+                <h4>Policy Details</h4>
+                <p>All sales are final. Once a purchase is made and the product or service is delivered, no refunds will be issued under any circumstances.</p>
+                
+                <h4>Exceptions</h4>
+                <p>Refunds are considered only in cases where:</p>
+                <ul>
+                    <li>The product or service was not delivered due to technical issues on our end</li>
+                    <li>The product is fundamentally non-functional and cannot be repaired or replaced</li>
+                </ul>
+                <p>All refund requests are subject to review and approval by our administration team. Contact support promptly with valid reasons if you believe you qualify for an exception.</p>
+                
+                <h4>Purchase Responsibility</h4>
+                <p>By making a purchase, you acknowledge that you have read and agree to this no-refund policy. It is your responsibility to ensure that the product or service meets your requirements before purchase.</p>
+            </div>
+
+            <!-- Privacy Policy -->
+            <div class="policy-content" id="privacy-content">
+                <h3>Privacy Policy</h3>
+                
+                <p>This Privacy Policy explains how The Soul
+                Union collects, uses, and protects your personal information when you use our services.</p>
+                
+                <h4>Information We Collect</h4>
+                <p>We may collect the following information:</p>
+                <ul>
+                    <li>Your Discord username and ID</li>
+                    <li>IP address and device information</li>
+                    <li>Purchase history and transaction details</li>
+                    <li>Communication logs within our services</li>
+                </ul>
+                
+                <h4>How We Use Your Information</h4>
+                <p>We use your information to:</p>
+                <ul>
+                    <li>Provide and maintain our services</li>
+                    <li>Process transactions and purchases</li>
+                    <li>Enforce community rules and policies</li>
+                    <li>Communicate with you about updates or changes</li>
+                </ul>
+                
+                <h4>Data Protection</h4>
+                <p>We implement security measures to protect your information. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.</p>
+                
+                <h4>Third-Party Disclosure</h4>
+                <p>We do not sell, trade, or transfer your personally identifiable information to third parties except as required by law or necessary to provide our services.</p>
+            </div>
+
+            <!-- Terms of Service -->
+            <div class="policy-content" id="tos-content">
+                <h3>Terms of Service</h3>
+                
+                <p>By accessing or using The Soul Union services, you agree to be bound by these Terms of Service.</p>
+                
+                <h4>Service Usage</h4>
+                <p>You agree to use our services only for lawful purposes and in accordance with all applicable laws and regulations. You must not:</p>
+                <ul>
+                    <li>Violate any community rules or guidelines</li>
+                    <li>Attempt to bypass security measures</li>
+                    <li>Use our services to distribute malicious software</li>
+                    <li>Impersonate other users or staff members</li>
+                </ul>
+                
+                <h4>Account Responsibility</h4>
+                <p>You are responsible for maintaining the confidentiality of your account and password. You agree to accept responsibility for all activities that occur under your account.</p>
+                
+                <h4>Termination</h4>
+                <p>We reserve the right to terminate or suspend your access to our services immediately, without prior notice, for any violation of these Terms or our community rules.</p>
+                
+                <h4>Limitation of Liability</h4>
+                <p>The Soul
+                Union shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use our services.</p>
+                
+                <h4>Changes to Terms</h4>
+                <p>We reserve the right to modify these Terms at any time. Continued use of our services after changes constitutes acceptance of the modified Terms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>The Soul Union</h1>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <a href="index.html#rules">Rules</a>
+                <a href="index.html#policies">Policies</a>
+                <a href="index.html#tos">Terms of Service</a>
+                <a href="index.html#privacy">Privacy Policy</a>
+            </div>
+            
+            <p class="copyright">© 2023 The Soul
+         Union. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        const tabs = document.querySelectorAll('.policy-tab');
+        const contents = document.querySelectorAll('.policy-content');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .cta-button').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('nav a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
